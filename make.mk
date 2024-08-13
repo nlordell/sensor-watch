@@ -238,3 +238,14 @@ endif
 ifdef CLOCK_FACE_24H_ONLY
 CFLAGS += -DCLOCK_FACE_24H_ONLY
 endif
+
+#----------------------------------------------------------------------------#
+#                               Customizations                               #
+#----------------------------------------------------------------------------#
+
+ifndef TOTP
+$(error TOTP must be set)
+endif
+
+CLFAGS += -D
+CFLAGS += -DTOTP_CREDENTIAL='"$(TOTP)"'
